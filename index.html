@@ -237,11 +237,31 @@
             <div id="statusSpinner" class="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin mx-auto mb-3"></div>
             <p id="statusTitle" class="text-base font-medium text-white">กำลังโหลดรายการรูปภาพจาก Google Drive...</p>
             <p id="statusDesc" class="text-xs sm:text-sm text-neutral-400 mt-1.5">กรุณารอสักครู่ ระบบกำลังอ่านไฟล์จากโฟลเดอร์กิจกรรม</p>
-            <button id="statusActionBtn"
-                    type="button"
-                    class="hidden mt-4 px-5 py-2 rounded-full bg-white text-black text-xs sm:text-sm font-medium hover:bg-neutral-200 transition-colors cursor-pointer">
-                ตั้งค่าลิงก์ Google Apps Script
-            </button>
+
+            <!-- คำแนะนำการแก้ไขเมื่อเชื่อมต่อ Google Apps Script ไม่สำเร็จ -->
+            <div id="statusHelpBox" class="hidden mt-4 p-4 rounded-xl bg-black/70 border border-white/10 text-left text-xs text-neutral-300 space-y-1.5">
+                <p class="font-semibold text-amber-400">วิธีตรวจสอบและแก้ไขใน Google Apps Script (ใช้เวลา 30 วินาที):</p>
+                <ol class="list-decimal list-inside space-y-1 text-neutral-300">
+                    <li>เปิดโปรเจกต์ Apps Script ของคุณ แล้วนำโค้ดล่าสุด (ปุ่ม <strong>เชื่อมต่อ Google Drive</strong> ด้านบน) ไปวางทับ แล้วกด <strong>บันทึก (Ctrl+S)</strong></li>
+                    <li>เลือกฟังก์ชัน <code class="text-emerald-400">authorizeDrive</code> ด้านบน แล้วกดปุ่ม <strong>Run (เรียกใช้)</strong> เพื่อกดอนุญาตสิทธิ์เข้าถึง Google Drive</li>
+                    <li>กด <strong>Deploy → New deployment</strong> ตั้งค่า <strong>Who has access: Anyone (ทุกคน)</strong> แล้วนำลิงก์ใหม่มาใส่</li>
+                </ol>
+            </div>
+
+            <div class="mt-4 flex flex-wrap items-center justify-center gap-2.5">
+                <button id="statusActionBtn"
+                        type="button"
+                        class="hidden px-5 py-2 rounded-full bg-white text-black text-xs sm:text-sm font-medium hover:bg-neutral-200 transition-colors cursor-pointer">
+                    ตั้งค่าลิงก์และคัดลอกโค้ด Apps Script
+                </button>
+                <a id="testGasLinkBtn"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="hidden px-5 py-2 rounded-full bg-neutral-800 text-neutral-200 border border-white/15 text-xs sm:text-sm font-medium hover:bg-neutral-700 transition-colors">
+                    เปิดทดสอบลิงก์ Apps Script ในแท็บใหม่
+                </a>
+            </div>
         </div>
 
         <div id="photoGrid" class="masonry-grid"></div>
@@ -454,27 +474,40 @@
 const COMPRESSED_FOLDER_NAME = 'compressed';
 const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 
+// กด Run ฟังก์ชันนี้ 1 ครั้งในหน้าแก้ไข Apps Script เพื่ออนุญาตสิทธิ์ Google Drive
+function authorizeDrive() {
+  const folder = DriveApp.getFolderById(ROOT_FOLDER_ID);
+  Logger.log('เชื่อมต่อโฟลเดอร์สำเร็จ: ' + folder.getName());
+}
+
 function doGet(e) {
-  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'list';
+  const params = (e && e.parameter) ? e.parameter : {};
+  const action = params.action || 'list';
+  const callback = params.callback || '';
   try {
     if (action === 'compress') {
-      const batchSize = Math.min(20, Math.max(1, parseInt(e.parameter.batch || '12', 10)));
-      return jsonResponse(compressBatchInDrive(batchSize));
+      const batchSize = Math.min(20, Math.max(1, parseInt(params.batch || '12', 10)));
+      return buildOutput(compressBatchInDrive(batchSize), callback);
     }
-    return jsonResponse(listDrivePhotos());
+    return buildOutput(listDrivePhotos(), callback);
   } catch (err) {
-    return jsonResponse({ ok: false, error: err.toString() });
+    return buildOutput({ ok: false, error: err.toString() }, callback);
   }
 }
 
-function getOrCreateCompressedFolder(parentFolder) {
+function getExistingCompressedFolder(parentFolder) {
   const iter = parentFolder.getFoldersByName(COMPRESSED_FOLDER_NAME);
-  if (iter.hasNext()) return iter.next();
-  return parentFolder.createFolder(COMPRESSED_FOLDER_NAME);
+  return iter.hasNext() ? iter.next() : null;
+}
+
+function getOrCreateCompressedFolder(parentFolder) {
+  const existing = getExistingCompressedFolder(parentFolder);
+  return existing || parentFolder.createFolder(COMPRESSED_FOLDER_NAME);
 }
 
 function buildCompressedMap(compressedFolder) {
   const map = {};
+  if (!compressedFolder) return map;
   const files = compressedFolder.getFiles();
   while (files.hasNext()) {
     const f = files.next();
@@ -487,7 +520,7 @@ function buildCompressedMap(compressedFolder) {
 
 function listDrivePhotos() {
   const rootFolder = DriveApp.getFolderById(ROOT_FOLDER_ID);
-  const compressedFolder = getOrCreateCompressedFolder(rootFolder);
+  const compressedFolder = getExistingCompressedFolder(rootFolder);
   const compressedMap = buildCompressedMap(compressedFolder);
 
   const photos = [];
@@ -508,9 +541,8 @@ function listDrivePhotos() {
       const compId = compressedMap[compKey] || '';
       if (compId) compressedCount++;
 
-      const createdTs = file.getDateCreated() ? file.getDateCreated().getTime() : 0;
-      const updatedTs = file.getLastUpdated() ? file.getLastUpdated().getTime() : createdTs;
-      const ts = createdTs || updatedTs;
+      const createdDate = file.getDateCreated();
+      const ts = createdDate ? createdDate.getTime() : 0;
 
       photos.push({
         id: fileId,
@@ -520,7 +552,7 @@ function listDrivePhotos() {
         title: fileName.replace(/\\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim(),
         category: categoryName,
         mtime: ts,
-        timeLabel: ts > 0 ? Utilities.formatDate(new Date(ts), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm') : ''
+        timeLabel: ts > 0 ? Utilities.formatDate(createdDate, 'Asia/Bangkok', 'dd/MM/yyyy HH:mm') : ''
       });
       countInCat++;
     }
@@ -590,8 +622,13 @@ function compressBatchInDrive(batchSize) {
   };
 }
 
-function jsonResponse(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
+function buildOutput(obj, callback) {
+  const json = JSON.stringify(obj);
+  if (callback && /^[a-zA-Z0-9_.$]+$/.test(callback)) {
+    return ContentService.createTextOutput(callback + '(' + json + ')')
+      .setMimeType(ContentService.MimeType.JAVASCRIPT);
+  }
+  return ContentService.createTextOutput(json)
     .setMimeType(ContentService.MimeType.JSON);
 }`;
 
@@ -617,7 +654,9 @@ function jsonResponse(obj) {
             const statusSpinner = document.getElementById('statusSpinner');
             const statusTitle = document.getElementById('statusTitle');
             const statusDesc = document.getElementById('statusDesc');
+            const statusHelpBox = document.getElementById('statusHelpBox');
             const statusActionBtn = document.getElementById('statusActionBtn');
+            const testGasLinkBtn = document.getElementById('testGasLinkBtn');
 
             const photoGrid = document.getElementById('photoGrid');
             const loadMoreBtn = document.getElementById('loadMoreBtn');
@@ -700,31 +739,83 @@ function jsonResponse(obj) {
             }
 
             /* ------------------------------------------------------------
-             * 2. โหลดรายการรูปภาพจาก Google Drive ผ่าน Apps Script
+             * 2. โหลดรายการรูปภาพจาก Google Drive (รองรับทั้ง Fetch และ JSONP)
              * ------------------------------------------------------------ */
+            function callAppsScriptJsonp(gasUrl, params) {
+                return new Promise((resolve, reject) => {
+                    const cbName = '__hanaGasCb_' + Date.now() + '_' + Math.floor(Math.random() * 100000);
+                    const script = document.createElement('script');
+                    const query = new URLSearchParams({ ...params, callback: cbName }).toString();
+                    const sep = gasUrl.includes('?') ? '&' : '?';
+
+                    const timeoutId = setTimeout(() => {
+                        cleanup();
+                        reject(new Error('หมดเวลาการเชื่อมต่อกับ Google Apps Script (Timeout)'));
+                    }, 25000);
+
+                    function cleanup() {
+                        clearTimeout(timeoutId);
+                        delete window[cbName];
+                        if (script.parentNode) script.parentNode.removeChild(script);
+                    }
+
+                    window[cbName] = (data) => {
+                        cleanup();
+                        resolve(data);
+                    };
+
+                    script.onerror = () => {
+                        cleanup();
+                        reject(new Error('Failed to fetch (ไม่สามารถโหลดสคริปต์จาก Google Apps Script ได้)'));
+                    };
+
+                    script.src = `${gasUrl}${sep}${query}`;
+                    document.body.appendChild(script);
+                });
+            }
+
+            async function callAppsScript(gasUrl, params) {
+                const sep = gasUrl.includes('?') ? '&' : '?';
+                const query = new URLSearchParams(params).toString();
+                try {
+                    const response = await fetch(`${gasUrl}${sep}${query}`, {
+                        method: 'GET',
+                        redirect: 'follow'
+                    });
+                    if (!response.ok) {
+                        throw new Error(`HTTP ${response.status}`);
+                    }
+                    return await response.json();
+                } catch (fetchErr) {
+                    return await callAppsScriptJsonp(gasUrl, params);
+                }
+            }
+
             async function loadDriveGallery() {
                 const gasUrl = getActiveGasUrl();
 
                 if (!gasUrl) {
                     statusBox.classList.remove('hidden');
                     statusSpinner.classList.add('hidden');
+                    statusHelpBox.classList.remove('hidden');
                     totalBadge.textContent = 'รอการเชื่อมต่อ Google Drive';
                     statusTitle.textContent = 'ยังไม่ได้เชื่อมต่อลิงก์ Google Apps Script';
-                    statusDesc.textContent = 'คลิกปุ่มด้านล่างเพื่อคัดลอกโค้ด Apps Script ไปวางใน Google Drive ของคุณ (ใช้เวลาเพียง 1 นาที)';
+                    statusDesc.textContent = 'คลิกปุ่มด้านล่างเพื่อคัดลอกโค้ด Apps Script ไปวางใน Google Drive ของคุณ';
                     statusActionBtn.classList.remove('hidden');
+                    testGasLinkBtn.classList.add('hidden');
                     return;
                 }
 
                 statusBox.classList.remove('hidden');
                 statusSpinner.classList.remove('hidden');
+                statusHelpBox.classList.add('hidden');
                 statusActionBtn.classList.add('hidden');
+                testGasLinkBtn.classList.add('hidden');
                 statusTitle.textContent = 'กำลังโหลดรายการรูปภาพจาก Google Drive...';
-                statusDesc.textContent = 'กำลังดึงรายชื่อภาพจากโฟลเดอร์หลักและโฟลเดอร์ compressed';
+                statusDesc.textContent = 'กำลังดึงรายชื่อภาพจากโฟลเดอร์กิจกรรมและโฟลเดอร์ compressed';
 
                 try {
-                    const sep = gasUrl.includes('?') ? '&' : '?';
-                    const response = await fetch(`${gasUrl}${sep}action=list`);
-                    const data = await response.json();
+                    const data = await callAppsScript(gasUrl, { action: 'list' });
 
                     if (!data || !data.ok) {
                         throw new Error((data && data.error) ? data.error : 'ไม่สามารถอ่านข้อมูลจาก Google Drive ได้');
@@ -765,13 +856,17 @@ function jsonResponse(obj) {
                     renderCategoryButtons();
                     rebuildPhotoList();
                 } catch (err) {
+                    const sep = gasUrl.includes('?') ? '&' : '?';
                     statusBox.classList.remove('hidden');
                     statusSpinner.classList.add('hidden');
+                    statusHelpBox.classList.remove('hidden');
                     totalBadge.textContent = 'เชื่อมต่อไม่สำเร็จ';
                     statusTitle.textContent = 'ไม่สามารถดึงข้อมูลจาก Google Drive ได้';
-                    statusDesc.textContent = `รายละเอียด: ${err.message} (ตรวจสอบว่า Deploy Apps Script เป็น "Anyone" และแชร์โฟลเดอร์แล้ว)`;
-                    statusActionBtn.textContent = 'ตรวจสอบการตั้งค่า Google Drive';
+                    statusDesc.textContent = `รายละเอียด: ${err.message}`;
+                    statusActionBtn.textContent = 'ดูโค้ด Apps Script ล่าสุดและตั้งค่า';
                     statusActionBtn.classList.remove('hidden');
+                    testGasLinkBtn.href = `${gasUrl}${sep}action=list`;
+                    testGasLinkBtn.classList.remove('hidden');
                 }
             }
 
@@ -989,12 +1084,9 @@ function jsonResponse(obj) {
                 batchCompressBtn.classList.add('opacity-60', 'cursor-wait');
                 compressProgressWrap.classList.remove('hidden');
 
-                const sep = gasUrl.includes('?') ? '&' : '?';
-
                 try {
                     while (true) {
-                        const res = await fetch(`${gasUrl}${sep}action=compress&batch=12`);
-                        const result = await res.json();
+                        const result = await callAppsScript(gasUrl, { action: 'compress', batch: '12' });
                         if (!result || !result.ok) {
                             throw new Error((result && result.error) ? result.error : 'เกิดข้อผิดพลาดระหว่างบีบอัด');
                         }
