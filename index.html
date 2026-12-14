@@ -1,0 +1,1244 @@
+<!DOCTYPE html>
+<html lang="th" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hana Safety , Environment , Energy , CSR &amp; 5S Day 2026</title>
+
+    <!-- Google Fonts: Montserrat สำหรับตัวอักษรหัวเว็บหนาพิเศษ และ Prompt สำหรับภาษาไทย -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Montserrat', 'Prompt', 'sans-serif'],
+                        sans: ['Prompt', 'Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        :root {
+            color-scheme: dark;
+        }
+
+        body {
+            background-color: #000000;
+            color: #ffffff;
+            font-family: 'Prompt', 'Montserrat', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* =====================================================================
+         * HERO IMAGE-CLIPPED TEXT: ตัวอักษรขนาดใหญ่ซ้อนภาพพื้นหลังสไตล์ Adventures Grid
+         * ===================================================================== */
+        .hero-clipped-title {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.92;
+            letter-spacing: -0.03em;
+            font-size: clamp(3.4rem, 13vw, 12.2rem);
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            -webkit-background-clip: text;
+            background-size: 112%;
+            background-position: center 42%;
+            background-repeat: no-repeat;
+            background-color: #262626;
+            user-select: none;
+            animation: heroSlowPan 22s ease-in-out infinite alternate;
+            filter: drop-shadow(0 12px 32px rgba(255, 255, 255, 0.04));
+        }
+
+        @keyframes heroSlowPan {
+            0% {
+                background-size: 108%;
+                background-position: 48% 38%;
+            }
+            100% {
+                background-size: 118%;
+                background-position: 52% 54%;
+            }
+        }
+
+        /* =====================================================================
+         * MASONRY GALLERY GRID: จัดเรียง 3 คอลัมน์จากซ้ายไปขวาตามลำดับเวลาจริง
+         * ===================================================================== */
+        .masonry-grid {
+            display: grid;
+            grid-template-columns: repeat(1, minmax(0, 1fr));
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        @media (min-width: 640px) {
+            .masonry-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 1.35rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .masonry-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        .masonry-col {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .masonry-item {
+            width: 100%;
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.55s ease-out, transform 0.55s ease-out;
+        }
+
+        .masonry-item.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom Dark Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #262626;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #404040;
+        }
+    </style>
+</head>
+<body class="bg-black text-white antialiased selection:bg-white selection:text-black">
+
+    <!-- =======================================================================
+         ส่วนที่ 1: HERO HEADER (ตัวอักษรขนาดใหญ่ซ้อนภาพ TUM_8889.jpg + ชื่องานแถวเดียว)
+         ======================================================================= -->
+    <header class="relative w-full min-h-[76vh] sm:min-h-[84vh] flex flex-col items-center justify-center px-4 sm:px-8 pt-12 pb-10 bg-black">
+        <div class="w-full max-w-[1440px] mx-auto text-center">
+            <!-- ข้อความหลักขนาดยักษ์ที่มีรูปภาพ TUM_8889.jpg จาก Google Drive ซ้อนอยู่ด้านใน -->
+            <h1 id="heroTitle" class="hero-clipped-title mx-auto">
+                HANA 2026
+            </h1>
+
+            <!-- ข้อความรองแสดงเรียงต่อเป็นแถวเดียวกันทั้งหมด -->
+            <p class="mt-4 sm:mt-6 font-display font-bold tracking-tight text-white text-[clamp(0.88rem,2.45vw,2.15rem)] leading-tight lg:whitespace-nowrap max-w-full mx-auto px-2">
+                Hana Safety , Environment , Energy , CSR &amp; 5S Day 2026
+            </p>
+
+            <!-- แถบข้อมูลจำนวนภาพ การเรียงลำดับ และปุ่มควบคุม -->
+            <div class="mt-8 sm:mt-10 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3.5 text-xs sm:text-sm text-neutral-400">
+                <span id="totalBadge" class="px-3.5 py-1.5 rounded-full bg-white/5 border border-white/10 text-neutral-300">
+                    กำลังเชื่อมต่อ Google Drive...
+                </span>
+
+                <!-- ตัวเลือกการเรียงลำดับภาพตามเวลา -->
+                <select id="sortOrderSelect"
+                        aria-label="เรียงลำดับรูปภาพ"
+                        class="hidden px-3.5 py-1.5 rounded-full bg-neutral-900 border border-white/15 text-neutral-200 hover:border-white/30 focus:outline-none cursor-pointer">
+                    <option value="time_asc">เรียงตามเวลา: เก่า → ใหม่</option>
+                    <option value="time_desc">เรียงตามเวลา: ใหม่ → เก่า</option>
+                    <option value="name_asc">เรียงตามชื่อไฟล์ (A → Z)</option>
+                </select>
+
+                <!-- ปุ่มเล่นสไลด์โชว์ -->
+                <button id="heroSlideshowBtn"
+                        type="button"
+                        class="hidden inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-black font-medium hover:bg-neutral-200 transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    เล่นสไลด์โชว์
+                </button>
+
+                <!-- ปุ่มบีบอัดไฟล์ภาพทั้งหมดลงโฟลเดอร์ compressed บน Google Drive -->
+                <button id="batchCompressBtn"
+                        type="button"
+                        class="hidden inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-neutral-900 text-neutral-200 border border-white/15 hover:bg-neutral-800 hover:text-white transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3"/>
+                    </svg>
+                    <span id="batchCompressLabel">บีบอัดลงโฟลเดอร์ compressed</span>
+                </button>
+
+                <!-- ปุ่มตั้งค่าการเชื่อมต่อ Google Drive (Apps Script) -->
+                <button id="openSetupBtn"
+                        type="button"
+                        title="ตั้งค่าการเชื่อมต่อ Google Drive"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-neutral-900/80 text-neutral-400 border border-white/10 hover:text-white hover:border-white/25 transition-colors cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    <span>เชื่อมต่อ Google Drive</span>
+                </button>
+            </div>
+
+            <!-- แถบแสดงสถานะความคืบหน้าการบีบอัดรูปลงโฟลเดอร์ compressed บน Google Drive -->
+            <div id="compressProgressWrap" class="hidden max-w-md mx-auto mt-4 bg-neutral-900/90 border border-white/10 rounded-xl p-3.5 text-left">
+                <div class="flex items-center justify-between text-xs text-neutral-300 mb-1.5">
+                    <span id="compressStatusLabel">กำลังสร้างไฟล์ย่อลงโฟลเดอร์ compressed ใน Google Drive...</span>
+                    <span id="compressProgressText" class="font-mono text-emerald-400">0%</span>
+                </div>
+                <div class="w-full h-2 bg-black rounded-full overflow-hidden">
+                    <div id="compressProgressBar" class="h-full bg-emerald-500 transition-all duration-200" style="width: 0%;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ปุ่มเลื่อนลงไปยังแกลเลอรี -->
+        <a href="#gallery"
+           aria-label="เลื่อนลงเพื่อดูรูปภาพ"
+           class="absolute bottom-5 left-1/2 -translate-x-1/2 text-neutral-500 hover:text-white transition-colors p-2">
+            <svg class="w-5 h-5 animate-bounce" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+            </svg>
+        </a>
+    </header>
+
+    <!-- =======================================================================
+         ส่วนที่ 2: แถบกรองหมวดหมู่ (แสดงอัตโนมัติเมื่อมีโฟลเดอร์ย่อยใน Google Drive)
+         ======================================================================= -->
+    <nav id="filterBar" aria-label="หมวดหมู่รูปภาพ" class="hidden sticky top-0 z-30 bg-black/85 backdrop-blur-md border-b border-white/10 py-3.5 px-4">
+        <div class="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
+            <div id="filterButtonsWrap" class="flex flex-wrap items-center gap-2"></div>
+            <div id="photoCountLabel" class="text-xs text-neutral-400"></div>
+        </div>
+    </nav>
+
+    <!-- =======================================================================
+         ส่วนที่ 3: MASONRY PHOTO GALLERY (ดึงภาพจากโฟลเดอร์ compressed บน Google Drive)
+         ======================================================================= -->
+    <main id="gallery" class="w-full max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-24">
+        <!-- กล่องแจ้งเตือน / สถานะการโหลด -->
+        <div id="statusBox" class="max-w-2xl mx-auto my-8 p-6 rounded-2xl bg-neutral-900/90 border border-white/10 text-center">
+            <div id="statusSpinner" class="w-8 h-8 border-2 border-white/20 border-t-white rounded-full animate-spin mx-auto mb-3"></div>
+            <p id="statusTitle" class="text-base font-medium text-white">กำลังโหลดรายการรูปภาพจาก Google Drive...</p>
+            <p id="statusDesc" class="text-xs sm:text-sm text-neutral-400 mt-1.5">กรุณารอสักครู่ ระบบกำลังอ่านไฟล์จากโฟลเดอร์กิจกรรม</p>
+            <button id="statusActionBtn"
+                    type="button"
+                    class="hidden mt-4 px-5 py-2 rounded-full bg-white text-black text-xs sm:text-sm font-medium hover:bg-neutral-200 transition-colors cursor-pointer">
+                ตั้งค่าลิงก์ Google Apps Script
+            </button>
+        </div>
+
+        <div id="photoGrid" class="masonry-grid"></div>
+
+        <!-- จุดตรวจจับการเลื่อนหน้าจอและปุ่มโหลดภาพเพิ่มเติม -->
+        <div id="loadMoreSentinel" class="w-full flex flex-col items-center justify-center pt-10">
+            <button id="loadMoreBtn"
+                    type="button"
+                    class="hidden px-6 py-2.5 rounded-full bg-neutral-900 hover:bg-neutral-800 text-neutral-200 text-sm border border-white/10 transition-colors cursor-pointer">
+                โหลดภาพเพิ่มเติม
+            </button>
+        </div>
+
+        <!-- กรณีไม่พบรูปภาพในหมวดหมู่ -->
+        <div id="emptyState" class="hidden text-center py-20 text-neutral-400">
+            <p class="text-base">ไม่พบรูปภาพในหมวดหมู่นี้</p>
+        </div>
+    </main>
+
+    <!-- =======================================================================
+         ส่วนที่ 4: FOOTER
+         ======================================================================= -->
+    <footer class="border-t border-white/10 py-10 px-4 text-center text-neutral-500 text-xs sm:text-sm bg-black">
+        <p class="font-medium text-neutral-300">Hana Safety , Environment , Energy , CSR &amp; 5S Day 2026</p>
+        <p class="mt-1.5 text-neutral-500">Hana Microelectronics Public Co., Ltd. &mdash; Event Photo Gallery</p>
+    </footer>
+
+    <!-- =======================================================================
+         ส่วนที่ 5: FULLSCREEN LIGHTBOX VIEWER (สลับภาพ 0ms + ดึงภาพต้นฉบับความละเอียดสูง)
+         ======================================================================= -->
+    <div id="lightbox"
+         role="dialog"
+         aria-modal="true"
+         aria-label="หน้าต่างแสดงรูปภาพขนาดเต็ม"
+         class="fixed inset-0 z-50 hidden bg-black/95 backdrop-blur-md flex flex-col justify-between select-none">
+
+        <!-- แถบเครื่องมือด้านบน -->
+        <div class="flex items-center justify-between px-4 sm:px-8 py-4 border-b border-white/10 z-10 bg-black/60">
+            <div class="flex items-center gap-3 min-w-0">
+                <span id="lbCounter" class="text-xs sm:text-sm font-mono text-neutral-400 shrink-0">1 / 1</span>
+                <span id="lbCategory" class="px-2.5 py-0.5 rounded-full text-[11px] bg-white/10 text-neutral-200 shrink-0">Hana 2026</span>
+                <h2 id="lbTitle" class="text-sm sm:text-base font-medium text-white truncate hidden sm:block">ชื่อภาพ</h2>
+            </div>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <!-- ปุ่มเล่น/หยุดสไลด์โชว์ -->
+                <button id="lbSlideshowToggle"
+                        type="button"
+                        title="เล่น/หยุด สไลด์โชว์อัตโนมัติ"
+                        class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors cursor-pointer">
+                    <svg id="lbPlayIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                    <svg id="lbPauseIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>
+                    </svg>
+                </button>
+
+                <!-- ปุ่มดาวน์โหลดไฟล์ต้นฉบับจาก Google Drive -->
+                <a id="lbDownload"
+                   href="#"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   title="ดาวน์โหลดรูปภาพต้นฉบับความละเอียดสูงจาก Google Drive"
+                   class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/>
+                    </svg>
+                </a>
+
+                <!-- ปุ่มปิดหน้าต่าง -->
+                <button id="lbClose"
+                        type="button"
+                        title="ปิดหน้าต่าง (ESC)"
+                        class="p-2 rounded-full bg-white/10 hover:bg-red-500/80 text-white transition-colors cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- พื้นที่แสดงรูปภาพตรงกลาง -->
+        <div id="lbStage" class="relative flex-1 flex items-center justify-center px-4 sm:px-16 py-4 overflow-hidden">
+            <!-- ปุ่มภาพก่อนหน้า -->
+            <button id="lbPrev"
+                    type="button"
+                    aria-label="ภาพก่อนหน้า"
+                    class="absolute left-3 sm:left-6 z-20 p-3 rounded-full bg-black/70 hover:bg-white hover:text-black text-white border border-white/15 transition-all cursor-pointer">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/>
+                </svg>
+            </button>
+
+            <!-- ป้ายแจ้งสถานะกำลังโหลดไฟล์ต้นฉบับ -->
+            <div id="lbHdBadge"
+                 class="hidden absolute top-3 right-4 z-20 px-3 py-1 rounded-full bg-black/75 border border-white/15 text-[11px] text-neutral-300 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+                <span>กำลังโหลดภาพต้นฉบับความละเอียดสูง...</span>
+            </div>
+
+            <!-- รูปภาพหลักใน Lightbox -->
+            <img id="lbImage"
+                 src=""
+                 alt=""
+                 class="max-h-[78vh] max-w-full object-contain rounded-sm shadow-2xl transition-opacity duration-150">
+
+            <!-- ปุ่มภาพถัดไป -->
+            <button id="lbNext"
+                    type="button"
+                    aria-label="ภาพถัดไป"
+                    class="absolute right-3 sm:right-6 z-20 p-3 rounded-full bg-black/70 hover:bg-white hover:text-black text-white border border-white/15 transition-all cursor-pointer">
+                <svg class="w-5 h-5 sm:w-6 sm:h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- ชื่อภาพด้านล่างสำหรับมือถือ -->
+        <div class="px-4 py-3 text-center text-xs text-neutral-300 border-t border-white/10 sm:hidden bg-black/60">
+            <p id="lbTitleMobile" class="truncate">ชื่อภาพ</p>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         ส่วนที่ 6: MODAL ตั้งค่า GOOGLE APPS SCRIPT (สำหรับดึงรูปและสร้างโฟลเดอร์ compressed)
+         ======================================================================= -->
+    <div id="setupModal"
+         role="dialog"
+         aria-modal="true"
+         class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="w-full max-w-2xl bg-neutral-950 border border-white/15 rounded-2xl p-5 sm:p-7 text-left shadow-2xl my-8">
+            <div class="flex items-center justify-between pb-4 border-b border-white/10">
+                <div>
+                    <h3 class="text-lg font-bold text-white">เชื่อมต่อ Google Drive สำหรับ GitHub Pages</h3>
+                    <p class="text-xs text-neutral-400 mt-0.5">Folder ID: <span class="font-mono text-emerald-400">18pUZue5fFZ8pOc2q1UOl9inLDML7vJkn</span></p>
+                </div>
+                <button id="closeSetupBtn" type="button" class="p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <div class="mt-4 space-y-4 text-xs sm:text-sm text-neutral-300">
+                <div class="p-3.5 rounded-xl bg-white/5 border border-white/10 space-y-2">
+                    <p class="font-semibold text-white">ขั้นตอนติดตั้ง Google Apps Script (ทำครั้งเดียว 1 นาที):</p>
+                    <ol class="list-decimal list-inside space-y-1.5 text-neutral-300 text-xs leading-relaxed">
+                        <li>เปิด <a href="https://script.google.com" target="_blank" rel="noopener noreferrer" class="text-emerald-400 underline">script.google.com</a> แล้วกด <strong>New project (โปรเจกต์ใหม่)</strong></li>
+                        <li>ลบโค้ดเดิมทั้งหมด แล้วกดปุ่ม <strong>"คัดลอกโค้ด Apps Script"</strong> ด้านล่างไปวางแทน</li>
+                        <li>กดปุ่ม <strong>Deploy (ทำให้ใช้งานได้) → New deployment → เลือกประเภท Web app</strong></li>
+                        <li>ตั้งค่า <strong>Execute as: Me</strong> และ <strong>Who has access: Anyone (ทุกคน)</strong> แล้วกด Deploy</li>
+                        <li>นำ <strong>Web app URL</strong> ที่ได้มาวางในช่องด้านล่าง (และนำไปใส่ในตัวแปร <code class="text-emerald-400">DEFAULT_APPS_SCRIPT_URL</code> ในไฟล์ <code class="text-emerald-400">index.html</code> ก่อนอัปโหลดขึ้น GitHub เพื่อให้ทุกคนเข้าดูได้ทันที)</li>
+                    </ol>
+                </div>
+
+                <!-- ปุ่มคัดลอกโค้ด Google Apps Script -->
+                <div>
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-xs font-medium text-neutral-400">โค้ด Google Apps Script (สร้างโฟลเดอร์ compressed ใน Drive อัตโนมัติ)</span>
+                        <button id="copyGasCodeBtn"
+                                type="button"
+                                class="px-3 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-medium transition-colors cursor-pointer">
+                            คัดลอกโค้ด Apps Script
+                        </button>
+                    </div>
+                    <textarea id="gasCodeBox"
+                              readonly
+                              rows="7"
+                              class="w-full p-3 rounded-xl bg-black border border-white/15 font-mono text-[11px] text-neutral-300 focus:outline-none"></textarea>
+                </div>
+
+                <!-- ช่องกรอก Web App URL -->
+                <div>
+                    <label for="gasUrlInput" class="block text-xs font-medium text-neutral-300 mb-1.5">
+                        วาง Google Apps Script Web App URL ที่นี่:
+                    </label>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input id="gasUrlInput"
+                               type="url"
+                               placeholder="https://script.google.com/macros/s/...../exec"
+                               class="flex-1 px-3.5 py-2.5 rounded-xl bg-black border border-white/20 text-xs sm:text-sm text-white placeholder-neutral-600 focus:outline-none focus:border-emerald-400">
+                        <button id="saveGasUrlBtn"
+                                type="button"
+                                class="px-5 py-2.5 rounded-xl bg-white text-black font-semibold text-xs sm:text-sm hover:bg-neutral-200 transition-colors cursor-pointer shrink-0">
+                            บันทึกและโหลดรูป
+                        </button>
+                    </div>
+                    <p id="setupFeedback" class="hidden mt-2 text-xs text-emerald-400"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =======================================================================
+         ส่วนที่ 7: JAVASCRIPT LOGIC (เชื่อมต่อ Google Drive + โฟลเดอร์ compressed + Lightbox)
+         ======================================================================= -->
+    <script>
+        /**
+         * =====================================================================
+         * การตั้งค่าหลักสำหรับ GitHub Pages:
+         * ให้นำ Web App URL ที่ได้จาก Google Apps Script มาวางใส่ในเครื่องหมายคำพูดด้านล่างนี้
+         * ก่อนอัปโหลดไฟล์ index.html ขึ้น GitHub เพื่อให้ผู้เข้าชมภายนอกเปิดดูรูปได้ทันที!
+         * =====================================================================
+         */
+        const DRIVE_FOLDER_ID = '18pUZue5fFZ8pOc2q1UOl9inLDML7vJkn';
+        const DEFAULT_APPS_SCRIPT_URL = '';
+
+        // โค้ด Google Apps Script สำเร็จรูปสำหรับสร้างโฟลเดอร์ compressed ใน Google Drive และส่งรายการภาพ
+        const GOOGLE_APPS_SCRIPT_TEMPLATE = `const ROOT_FOLDER_ID = '${DRIVE_FOLDER_ID}';
+const COMPRESSED_FOLDER_NAME = 'compressed';
+const ALLOWED_MIMES = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
+
+function doGet(e) {
+  const action = (e && e.parameter && e.parameter.action) ? e.parameter.action : 'list';
+  try {
+    if (action === 'compress') {
+      const batchSize = Math.min(20, Math.max(1, parseInt(e.parameter.batch || '12', 10)));
+      return jsonResponse(compressBatchInDrive(batchSize));
+    }
+    return jsonResponse(listDrivePhotos());
+  } catch (err) {
+    return jsonResponse({ ok: false, error: err.toString() });
+  }
+}
+
+function getOrCreateCompressedFolder(parentFolder) {
+  const iter = parentFolder.getFoldersByName(COMPRESSED_FOLDER_NAME);
+  if (iter.hasNext()) return iter.next();
+  return parentFolder.createFolder(COMPRESSED_FOLDER_NAME);
+}
+
+function buildCompressedMap(compressedFolder) {
+  const map = {};
+  const files = compressedFolder.getFiles();
+  while (files.hasNext()) {
+    const f = files.next();
+    if (f.getSize() > 0) {
+      map[f.getName()] = f.getId();
+    }
+  }
+  return map;
+}
+
+function listDrivePhotos() {
+  const rootFolder = DriveApp.getFolderById(ROOT_FOLDER_ID);
+  const compressedFolder = getOrCreateCompressedFolder(rootFolder);
+  const compressedMap = buildCompressedMap(compressedFolder);
+
+  const photos = [];
+  const categories = [];
+  let hasGeneral = false;
+  let compressedCount = 0;
+
+  function scanFolder(folder, categoryName) {
+    const files = folder.getFiles();
+    let countInCat = 0;
+    while (files.hasNext()) {
+      const file = files.next();
+      if (!ALLOWED_MIMES.includes(file.getMimeType())) continue;
+
+      const fileId = file.getId();
+      const fileName = file.getName();
+      const compKey = categoryName === 'Hana 2026' ? fileName : (categoryName + '__' + fileName);
+      const compId = compressedMap[compKey] || '';
+      if (compId) compressedCount++;
+
+      const createdTs = file.getDateCreated() ? file.getDateCreated().getTime() : 0;
+      const updatedTs = file.getLastUpdated() ? file.getLastUpdated().getTime() : createdTs;
+      const ts = createdTs || updatedTs;
+
+      photos.push({
+        id: fileId,
+        compressedId: compId,
+        compKey: compKey,
+        name: fileName,
+        title: fileName.replace(/\\.[^/.]+$/, '').replace(/[_-]+/g, ' ').trim(),
+        category: categoryName,
+        mtime: ts,
+        timeLabel: ts > 0 ? Utilities.formatDate(new Date(ts), 'Asia/Bangkok', 'dd/MM/yyyy HH:mm') : ''
+      });
+      countInCat++;
+    }
+    return countInCat;
+  }
+
+  if (scanFolder(rootFolder, 'Hana 2026') > 0) {
+    hasGeneral = true;
+  }
+
+  const subFolders = rootFolder.getFolders();
+  while (subFolders.hasNext()) {
+    const sub = subFolders.next();
+    const subName = sub.getName();
+    if (subName.toLowerCase() === COMPRESSED_FOLDER_NAME) continue;
+    if (scanFolder(sub, subName) > 0) {
+      categories.push(subName);
+    }
+  }
+
+  if (hasGeneral && categories.length > 0) {
+    categories.unshift('Hana 2026');
+  }
+
+  return {
+    ok: true,
+    folderName: rootFolder.getName(),
+    total: photos.length,
+    compressedCount: compressedCount,
+    categories: categories,
+    photos: photos
+  };
+}
+
+function compressBatchInDrive(batchSize) {
+  const data = listDrivePhotos();
+  if (!data.ok) return data;
+
+  const rootFolder = DriveApp.getFolderById(ROOT_FOLDER_ID);
+  const compressedFolder = getOrCreateCompressedFolder(rootFolder);
+  const pending = data.photos.filter(p => !p.compressedId);
+  const targetBatch = pending.slice(0, batchSize);
+  const token = ScriptApp.getOAuthToken();
+  const createdItems = [];
+
+  for (let i = 0; i < targetBatch.length; i++) {
+    const item = targetBatch[i];
+    try {
+      const thumbUrl = 'https://drive.google.com/thumbnail?id=' + item.id + '&sz=w680';
+      const resp = UrlFetchApp.fetch(thumbUrl, {
+        headers: { Authorization: 'Bearer ' + token },
+        muteHttpExceptions: true
+      });
+      if (resp.getResponseCode() === 200) {
+        const blob = resp.getBlob().setName(item.compKey);
+        const createdFile = compressedFolder.createFile(blob);
+        createdItems.push({ id: item.id, compressedId: createdFile.getId() });
+      }
+    } catch (e) {}
+  }
+
+  return {
+    ok: true,
+    processed: createdItems.length,
+    remaining: Math.max(0, pending.length - targetBatch.length),
+    createdItems: createdItems
+  };
+}
+
+function jsonResponse(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const heroTitle = document.getElementById('heroTitle');
+            const totalBadge = document.getElementById('totalBadge');
+            const sortOrderSelect = document.getElementById('sortOrderSelect');
+            const heroSlideshowBtn = document.getElementById('heroSlideshowBtn');
+            const batchCompressBtn = document.getElementById('batchCompressBtn');
+            const batchCompressLabel = document.getElementById('batchCompressLabel');
+            const openSetupBtn = document.getElementById('openSetupBtn');
+
+            const compressProgressWrap = document.getElementById('compressProgressWrap');
+            const compressStatusLabel = document.getElementById('compressStatusLabel');
+            const compressProgressText = document.getElementById('compressProgressText');
+            const compressProgressBar = document.getElementById('compressProgressBar');
+
+            const filterBar = document.getElementById('filterBar');
+            const filterButtonsWrap = document.getElementById('filterButtonsWrap');
+            const photoCountLabel = document.getElementById('photoCountLabel');
+
+            const statusBox = document.getElementById('statusBox');
+            const statusSpinner = document.getElementById('statusSpinner');
+            const statusTitle = document.getElementById('statusTitle');
+            const statusDesc = document.getElementById('statusDesc');
+            const statusActionBtn = document.getElementById('statusActionBtn');
+
+            const photoGrid = document.getElementById('photoGrid');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+            const loadMoreSentinel = document.getElementById('loadMoreSentinel');
+            const emptyState = document.getElementById('emptyState');
+
+            const lightbox = document.getElementById('lightbox');
+            const lbStage = document.getElementById('lbStage');
+            const lbImage = document.getElementById('lbImage');
+            const lbHdBadge = document.getElementById('lbHdBadge');
+            const lbCounter = document.getElementById('lbCounter');
+            const lbCategory = document.getElementById('lbCategory');
+            const lbTitle = document.getElementById('lbTitle');
+            const lbTitleMobile = document.getElementById('lbTitleMobile');
+            const lbDownload = document.getElementById('lbDownload');
+            const lbClose = document.getElementById('lbClose');
+            const lbPrev = document.getElementById('lbPrev');
+            const lbNext = document.getElementById('lbNext');
+            const lbSlideshowToggle = document.getElementById('lbSlideshowToggle');
+            const lbPlayIcon = document.getElementById('lbPlayIcon');
+            const lbPauseIcon = document.getElementById('lbPauseIcon');
+
+            const setupModal = document.getElementById('setupModal');
+            const closeSetupBtn = document.getElementById('closeSetupBtn');
+            const gasCodeBox = document.getElementById('gasCodeBox');
+            const copyGasCodeBtn = document.getElementById('copyGasCodeBtn');
+            const gasUrlInput = document.getElementById('gasUrlInput');
+            const saveGasUrlBtn = document.getElementById('saveGasUrlBtn');
+            const setupFeedback = document.getElementById('setupFeedback');
+
+            gasCodeBox.value = GOOGLE_APPS_SCRIPT_TEMPLATE;
+
+            const BATCH_SIZE = 18;
+            let allPhotos = [];
+            let allCategories = [];
+            let currentCategory = 'all';
+            let currentSort = 'time_asc';
+            let filteredPhotos = [];
+            let renderedCount = 0;
+            let currentColCount = 0;
+            let gridColumns = [];
+            let currentIdx = 0;
+            let slideshowTimer = null;
+            let touchStartX = 0;
+            let touchEndX = 0;
+            let activeLoadToken = 0;
+            let isCompressing = false;
+
+            /* ------------------------------------------------------------
+             * 1. ตัวจัดการ URL รูปภาพบน Google Drive (ภาพบีบอัด vs ภาพต้นฉบับใหญ่)
+             * ------------------------------------------------------------ */
+            function getActiveGasUrl() {
+                const urlParam = new URLSearchParams(window.location.search).get('api');
+                if (urlParam && urlParam.startsWith('http')) {
+                    localStorage.setItem('hana_drive_gas_url', urlParam.trim());
+                    return urlParam.trim();
+                }
+                if (DEFAULT_APPS_SCRIPT_URL && DEFAULT_APPS_SCRIPT_URL.startsWith('http')) {
+                    return DEFAULT_APPS_SCRIPT_URL.trim();
+                }
+                return (localStorage.getItem('hana_drive_gas_url') || '').trim();
+            }
+
+            // สร้าง URL ภาพขนาดย่อ (680px) โดยดึงจากไฟล์ในโฟลเดอร์ compressed ก่อนหากมี
+            function getThumbUrls(photo) {
+                const targetId = photo.compressedId || photo.id;
+                return {
+                    primary: `https://lh3.googleusercontent.com/d/${targetId}=w680`,
+                    fallback: `https://drive.google.com/thumbnail?id=${targetId}&sz=w680`
+                };
+            }
+
+            // สร้าง URL ภาพขนาดใหญ่เต็มตา (2048px / ต้นฉบับ) เมื่อคลิกดูใน Lightbox
+            function getFullUrls(photo) {
+                return {
+                    primary: `https://lh3.googleusercontent.com/d/${photo.id}=s2048`,
+                    fallback: `https://drive.google.com/thumbnail?id=${photo.id}&sz=w2048`,
+                    download: `https://drive.google.com/uc?export=download&id=${photo.id}`
+                };
+            }
+
+            /* ------------------------------------------------------------
+             * 2. โหลดรายการรูปภาพจาก Google Drive ผ่าน Apps Script
+             * ------------------------------------------------------------ */
+            async function loadDriveGallery() {
+                const gasUrl = getActiveGasUrl();
+
+                if (!gasUrl) {
+                    statusBox.classList.remove('hidden');
+                    statusSpinner.classList.add('hidden');
+                    totalBadge.textContent = 'รอการเชื่อมต่อ Google Drive';
+                    statusTitle.textContent = 'ยังไม่ได้เชื่อมต่อลิงก์ Google Apps Script';
+                    statusDesc.textContent = 'คลิกปุ่มด้านล่างเพื่อคัดลอกโค้ด Apps Script ไปวางใน Google Drive ของคุณ (ใช้เวลาเพียง 1 นาที)';
+                    statusActionBtn.classList.remove('hidden');
+                    return;
+                }
+
+                statusBox.classList.remove('hidden');
+                statusSpinner.classList.remove('hidden');
+                statusActionBtn.classList.add('hidden');
+                statusTitle.textContent = 'กำลังโหลดรายการรูปภาพจาก Google Drive...';
+                statusDesc.textContent = 'กำลังดึงรายชื่อภาพจากโฟลเดอร์หลักและโฟลเดอร์ compressed';
+
+                try {
+                    const sep = gasUrl.includes('?') ? '&' : '?';
+                    const response = await fetch(`${gasUrl}${sep}action=list`);
+                    const data = await response.json();
+
+                    if (!data || !data.ok) {
+                        throw new Error((data && data.error) ? data.error : 'ไม่สามารถอ่านข้อมูลจาก Google Drive ได้');
+                    }
+
+                    allPhotos = Array.isArray(data.photos) ? data.photos : [];
+                    allCategories = Array.isArray(data.categories) ? data.categories : [];
+
+                    // ตั้งค่าภาพพื้นหลังในคำว่า HANA 2026 (ดึงจาก TUM_8889.jpg เป็นหลัก)
+                    const heroPhoto = allPhotos.find((p) => p.name.toLowerCase().startsWith('tum_8889')) || allPhotos[0];
+                    if (heroPhoto && heroTitle) {
+                        const heroUrls = getFullUrls(heroPhoto);
+                        const testImg = new Image();
+                        testImg.onload = () => {
+                            heroTitle.style.backgroundImage = `url('${heroUrls.primary}')`;
+                        };
+                        testImg.onerror = () => {
+                            heroTitle.style.backgroundImage = `url('${heroUrls.fallback}')`;
+                        };
+                        testImg.src = heroUrls.primary;
+                    }
+
+                    const total = allPhotos.length;
+                    const compCount = allPhotos.filter((p) => Boolean(p.compressedId)).length;
+
+                    totalBadge.textContent = `ทั้งหมด ${total.toLocaleString()} ภาพ`;
+                    statusBox.classList.add('hidden');
+
+                    if (total > 0) {
+                        sortOrderSelect.classList.remove('hidden');
+                        heroSlideshowBtn.classList.remove('hidden');
+                        batchCompressBtn.classList.remove('hidden');
+                        batchCompressLabel.textContent = compCount >= total
+                            ? `บีบอัดลง Drive แล้ว (${compCount}/${total})`
+                            : `บีบอัดลงโฟลเดอร์ compressed (${compCount}/${total})`;
+                    }
+
+                    renderCategoryButtons();
+                    rebuildPhotoList();
+                } catch (err) {
+                    statusBox.classList.remove('hidden');
+                    statusSpinner.classList.add('hidden');
+                    totalBadge.textContent = 'เชื่อมต่อไม่สำเร็จ';
+                    statusTitle.textContent = 'ไม่สามารถดึงข้อมูลจาก Google Drive ได้';
+                    statusDesc.textContent = `รายละเอียด: ${err.message} (ตรวจสอบว่า Deploy Apps Script เป็น "Anyone" และแชร์โฟลเดอร์แล้ว)`;
+                    statusActionBtn.textContent = 'ตรวจสอบการตั้งค่า Google Drive';
+                    statusActionBtn.classList.remove('hidden');
+                }
+            }
+
+            /* ------------------------------------------------------------
+             * 3. ระบบแสดงตารางรูปภาพแบบ Masonry 3 คอลัมน์ (เรียงซ้ายไปขวาตามลำดับเวลา)
+             * ------------------------------------------------------------ */
+            function getResponsiveColCount() {
+                if (window.innerWidth >= 1024) return 3;
+                if (window.innerWidth >= 640) return 2;
+                return 1;
+            }
+
+            function initGridColumns() {
+                if (!photoGrid) return;
+                currentColCount = getResponsiveColCount();
+                photoGrid.innerHTML = '';
+                gridColumns = [];
+                for (let c = 0; c < currentColCount; c++) {
+                    const col = document.createElement('div');
+                    col.className = 'masonry-col';
+                    photoGrid.appendChild(col);
+                    gridColumns.push(col);
+                }
+            }
+
+            const revealObserver = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, { rootMargin: '120px 0px', threshold: 0.05 });
+
+            function createPhotoCard(photo, indexInFiltered) {
+                const figure = document.createElement('figure');
+                figure.className = 'masonry-item group relative overflow-hidden rounded-sm bg-neutral-900 cursor-zoom-in border border-white/5';
+                figure.dataset.index = String(indexInFiltered);
+
+                const thumbUrls = getThumbUrls(photo);
+                const img = document.createElement('img');
+                img.src = thumbUrls.primary;
+                img.alt = photo.title;
+                img.loading = 'lazy';
+                img.decoding = 'async';
+                img.className = 'w-full h-auto block object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]';
+                img.onerror = () => {
+                    if (img.src !== thumbUrls.fallback) {
+                        img.src = thumbUrls.fallback;
+                    }
+                };
+
+                const timeText = photo.timeLabel ? ` • ${photo.timeLabel}` : '';
+                const overlay = document.createElement('figcaption');
+                overlay.className = 'pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col justify-end p-4';
+                overlay.innerHTML = `
+                    <span class="text-[11px] uppercase tracking-wider text-neutral-300">${photo.category}${timeText}</span>
+                    <span class="text-sm font-medium text-white truncate mt-0.5">${photo.title}</span>
+                `;
+
+                figure.appendChild(img);
+                figure.appendChild(overlay);
+                figure.addEventListener('click', () => openLightbox(indexInFiltered));
+                revealObserver.observe(figure);
+                return figure;
+            }
+
+            function renderNextBatch() {
+                if (!photoGrid) return;
+
+                if (filteredPhotos.length === 0) {
+                    if (allPhotos.length > 0) emptyState.classList.remove('hidden');
+                    loadMoreBtn.classList.add('hidden');
+                    return;
+                }
+
+                emptyState.classList.add('hidden');
+                if (gridColumns.length === 0) {
+                    initGridColumns();
+                }
+
+                const nextLimit = Math.min(renderedCount + BATCH_SIZE, filteredPhotos.length);
+
+                for (let i = renderedCount; i < nextLimit; i++) {
+                    const targetCol = gridColumns[i % currentColCount];
+                    targetCol.appendChild(createPhotoCard(filteredPhotos[i], i));
+                }
+
+                renderedCount = nextLimit;
+
+                if (renderedCount < filteredPhotos.length) {
+                    loadMoreBtn.classList.remove('hidden');
+                    loadMoreBtn.textContent = `โหลดภาพเพิ่มเติม (เหลืออีก ${filteredPhotos.length - renderedCount} ภาพ)`;
+                } else {
+                    loadMoreBtn.classList.add('hidden');
+                }
+            }
+
+            window.addEventListener('resize', () => {
+                const newCols = getResponsiveColCount();
+                if (newCols !== currentColCount && renderedCount > 0) {
+                    const prevRendered = renderedCount;
+                    renderedCount = 0;
+                    initGridColumns();
+                    for (let i = 0; i < prevRendered; i++) {
+                        gridColumns[i % currentColCount].appendChild(createPhotoCard(filteredPhotos[i], i));
+                    }
+                    renderedCount = prevRendered;
+                }
+            });
+
+            loadMoreBtn.addEventListener('click', renderNextBatch);
+
+            const sentinelObserver = new IntersectionObserver((entries) => {
+                if (entries[0].isIntersecting && renderedCount < filteredPhotos.length) {
+                    renderNextBatch();
+                }
+            }, { rootMargin: '400px 0px' });
+            sentinelObserver.observe(loadMoreSentinel);
+
+            /* ------------------------------------------------------------
+             * 4. ระบบกรองหมวดหมู่และการเรียงลำดับตามเวลา
+             * ------------------------------------------------------------ */
+            function renderCategoryButtons() {
+                if (allCategories.length <= 1) {
+                    filterBar.classList.add('hidden');
+                    return;
+                }
+
+                filterBar.classList.remove('hidden');
+                filterButtonsWrap.innerHTML = '';
+
+                const allBtn = document.createElement('button');
+                allBtn.type = 'button';
+                allBtn.dataset.category = 'all';
+                allBtn.className = 'filter-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-black transition-all cursor-pointer';
+                allBtn.textContent = `ทั้งหมด (${allPhotos.length})`;
+                allBtn.addEventListener('click', () => applyFilter('all'));
+                filterButtonsWrap.appendChild(allBtn);
+
+                allCategories.forEach((cat) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.dataset.category = cat;
+                    btn.className = 'filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 hover:text-white border border-white/10 transition-all cursor-pointer';
+                    btn.textContent = cat;
+                    btn.addEventListener('click', () => applyFilter(cat));
+                    filterButtonsWrap.appendChild(btn);
+                });
+            }
+
+            function rebuildPhotoList() {
+                const base = currentCategory === 'all'
+                    ? [...allPhotos]
+                    : allPhotos.filter((p) => p.category === currentCategory);
+
+                base.sort((a, b) => {
+                    if (currentSort === 'time_desc') {
+                        if (a.mtime !== b.mtime) return b.mtime - a.mtime;
+                        return b.title.localeCompare(a.title, undefined, { numeric: true, sensitivity: 'base' });
+                    }
+                    if (currentSort === 'name_asc') {
+                        return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' });
+                    }
+                    // ค่าเริ่มต้น: time_asc (เรียงตามเวลาถ่าย เก่า -> ใหม่)
+                    if (a.mtime !== b.mtime) return a.mtime - b.mtime;
+                    return a.title.localeCompare(b.title, undefined, { numeric: true, sensitivity: 'base' });
+                });
+
+                filteredPhotos = base;
+                renderedCount = 0;
+                initGridColumns();
+                if (photoCountLabel) {
+                    photoCountLabel.textContent = `แสดง ${filteredPhotos.length} ภาพ`;
+                }
+                renderNextBatch();
+            }
+
+            function applyFilter(category) {
+                currentCategory = category;
+                document.querySelectorAll('.filter-btn').forEach((btn) => {
+                    const isActive = btn.dataset.category === category;
+                    btn.className = isActive
+                        ? 'filter-btn active px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-white text-black transition-all cursor-pointer'
+                        : 'filter-btn px-4 py-1.5 rounded-full text-xs sm:text-sm font-medium bg-neutral-900 text-neutral-300 hover:bg-neutral-800 hover:text-white border border-white/10 transition-all cursor-pointer';
+                });
+                rebuildPhotoList();
+            }
+
+            sortOrderSelect.addEventListener('change', (e) => {
+                currentSort = e.target.value || 'time_asc';
+                rebuildPhotoList();
+            });
+
+            /* ------------------------------------------------------------
+             * 5. ระบบสั่งสร้างโฟลเดอร์ compressed และบีบอัดภาพใน Google Drive เป็นชุด
+             * ------------------------------------------------------------ */
+            batchCompressBtn.addEventListener('click', async () => {
+                const gasUrl = getActiveGasUrl();
+                if (!gasUrl || isCompressing || allPhotos.length === 0) return;
+
+                const total = allPhotos.length;
+                let compCount = allPhotos.filter((p) => Boolean(p.compressedId)).length;
+
+                if (compCount >= total) {
+                    compressProgressWrap.classList.remove('hidden');
+                    compressStatusLabel.textContent = 'บีบอัดรูปภาพทั้งหมดลงโฟลเดอร์ compressed ใน Google Drive เรียบร้อยแล้ว!';
+                    compressProgressText.textContent = '100%';
+                    compressProgressBar.style.width = '100%';
+                    return;
+                }
+
+                isCompressing = true;
+                batchCompressBtn.disabled = true;
+                batchCompressBtn.classList.add('opacity-60', 'cursor-wait');
+                compressProgressWrap.classList.remove('hidden');
+
+                const sep = gasUrl.includes('?') ? '&' : '?';
+
+                try {
+                    while (true) {
+                        const res = await fetch(`${gasUrl}${sep}action=compress&batch=12`);
+                        const result = await res.json();
+                        if (!result || !result.ok) {
+                            throw new Error((result && result.error) ? result.error : 'เกิดข้อผิดพลาดระหว่างบีบอัด');
+                        }
+
+                        if (Array.isArray(result.createdItems)) {
+                            result.createdItems.forEach((created) => {
+                                const target = allPhotos.find((p) => p.id === created.id);
+                                if (target) target.compressedId = created.compressedId;
+                            });
+                        }
+
+                        compCount = allPhotos.filter((p) => Boolean(p.compressedId)).length;
+                        const pct = Math.round((compCount / total) * 100);
+                        compressProgressText.textContent = `${pct}%`;
+                        compressProgressBar.style.width = `${pct}%`;
+                        compressStatusLabel.textContent = `กำลังบีบอัดลงโฟลเดอร์ compressed ใน Google Drive (${compCount}/${total})`;
+                        batchCompressLabel.textContent = `กำลังบีบอัด (${compCount}/${total})`;
+
+                        if (!result.remaining || result.remaining <= 0 || result.processed === 0) {
+                            break;
+                        }
+                    }
+
+                    compressStatusLabel.textContent = 'บีบอัดรูปภาพทั้งหมดลงโฟลเดอร์ compressed ใน Google Drive เรียบร้อยแล้ว!';
+                    batchCompressLabel.textContent = `บีบอัดลง Drive แล้ว (${compCount}/${total})`;
+                } catch (err) {
+                    compressStatusLabel.textContent = `หยุดชั่วคราว: ${err.message}`;
+                } finally {
+                    isCompressing = false;
+                    batchCompressBtn.disabled = false;
+                    batchCompressBtn.classList.remove('opacity-60', 'cursor-wait');
+                }
+            });
+
+            /* ------------------------------------------------------------
+             * 6. ระบบ LIGHTBOX (แสดงภาพจาก compressed ทันที 0ms + โหลดภาพใหญ่ต้นฉบับ)
+             * ------------------------------------------------------------ */
+            function preloadNeighbors(idx) {
+                if (filteredPhotos.length <= 1) return;
+                const nextIdx = (idx + 1) % filteredPhotos.length;
+                const prevIdx = (idx - 1 + filteredPhotos.length) % filteredPhotos.length;
+
+                [nextIdx, prevIdx].forEach((targetIdx) => {
+                    const p = filteredPhotos[targetIdx];
+                    if (p) {
+                        const t = getThumbUrls(p);
+                        const f = getFullUrls(p);
+                        const img1 = new Image();
+                        img1.src = t.primary;
+                        const img2 = new Image();
+                        img2.src = f.primary;
+                    }
+                });
+            }
+
+            function updateLightboxContent(index) {
+                if (filteredPhotos.length === 0) return;
+
+                if (index < 0) index = filteredPhotos.length - 1;
+                if (index >= filteredPhotos.length) index = 0;
+                currentIdx = index;
+
+                const photo = filteredPhotos[currentIdx];
+                const loadToken = ++activeLoadToken;
+                const thumbUrls = getThumbUrls(photo);
+                const fullUrls = getFullUrls(photo);
+
+                lbCounter.textContent = `${currentIdx + 1} / ${filteredPhotos.length}`;
+                lbCategory.textContent = photo.timeLabel ? `${photo.category} • ${photo.timeLabel}` : photo.category;
+                lbTitle.textContent = photo.title;
+                lbTitleMobile.textContent = photo.title;
+                lbDownload.href = fullUrls.download;
+
+                // แสดงภาพขนาดย่อจาก compressed ทันที (0ms) ไม่ค้างภาพเดิม
+                lbImage.onerror = () => {
+                    if (lbImage.src !== thumbUrls.fallback) {
+                        lbImage.src = thumbUrls.fallback;
+                    }
+                };
+                lbImage.src = thumbUrls.primary;
+                lbImage.alt = photo.title;
+
+                // ดึงภาพขนาดใหญ่ความละเอียดสูงจาก Google Drive มาซ้อนทับให้อัตโนมัติ
+                lbHdBadge.classList.remove('hidden');
+                const hiResLoader = new Image();
+                hiResLoader.onload = () => {
+                    if (loadToken === activeLoadToken) {
+                        lbImage.onerror = null;
+                        lbImage.src = hiResLoader.src;
+                        lbHdBadge.classList.add('hidden');
+                    }
+                };
+                hiResLoader.onerror = () => {
+                    if (loadToken !== activeLoadToken) return;
+                    if (hiResLoader.src !== fullUrls.fallback) {
+                        hiResLoader.src = fullUrls.fallback;
+                    } else {
+                        lbHdBadge.classList.add('hidden');
+                    }
+                };
+                hiResLoader.src = fullUrls.primary;
+
+                preloadNeighbors(currentIdx);
+            }
+
+            function openLightbox(index, autoPlay = false) {
+                if (filteredPhotos.length === 0) return;
+                updateLightboxContent(index);
+                lightbox.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+
+                if (autoPlay) {
+                    startSlideshow();
+                } else {
+                    stopSlideshow();
+                }
+            }
+
+            function closeLightbox() {
+                activeLoadToken++;
+                lightbox.classList.add('hidden');
+                document.body.style.overflow = '';
+                stopSlideshow();
+            }
+
+            function startSlideshow() {
+                stopSlideshow();
+                lbPlayIcon.classList.add('hidden');
+                lbPauseIcon.classList.remove('hidden');
+                slideshowTimer = setInterval(() => {
+                    updateLightboxContent(currentIdx + 1);
+                }, 3500);
+            }
+
+            function stopSlideshow() {
+                if (slideshowTimer) {
+                    clearInterval(slideshowTimer);
+                    slideshowTimer = null;
+                }
+                lbPlayIcon.classList.remove('hidden');
+                lbPauseIcon.classList.add('hidden');
+            }
+
+            function toggleSlideshow() {
+                if (slideshowTimer) {
+                    stopSlideshow();
+                } else {
+                    startSlideshow();
+                }
+            }
+
+            heroSlideshowBtn.addEventListener('click', () => openLightbox(0, true));
+            lbSlideshowToggle.addEventListener('click', toggleSlideshow);
+            lbClose.addEventListener('click', closeLightbox);
+
+            lbPrev.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateLightboxContent(currentIdx - 1);
+            });
+
+            lbNext.addEventListener('click', (e) => {
+                e.stopPropagation();
+                updateLightboxContent(currentIdx + 1);
+            });
+
+            lbStage.addEventListener('click', (e) => {
+                if (e.target === lbStage) {
+                    closeLightbox();
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (!setupModal.classList.contains('hidden') && e.key === 'Escape') {
+                    setupModal.classList.add('hidden');
+                    return;
+                }
+                if (lightbox.classList.contains('hidden')) return;
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') updateLightboxContent(currentIdx + 1);
+                if (e.key === 'ArrowLeft') updateLightboxContent(currentIdx - 1);
+            });
+
+            lbStage.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+
+            lbStage.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                const diff = touchStartX - touchEndX;
+                if (Math.abs(diff) > 45) {
+                    if (diff > 0) {
+                        updateLightboxContent(currentIdx + 1);
+                    } else {
+                        updateLightboxContent(currentIdx - 1);
+                    }
+                }
+            }, { passive: true });
+
+            /* ------------------------------------------------------------
+             * 7. การควบคุมหน้าต่างตั้งค่า Google Apps Script
+             * ------------------------------------------------------------ */
+            function openSetupModal() {
+                gasUrlInput.value = getActiveGasUrl();
+                setupFeedback.classList.add('hidden');
+                setupModal.classList.remove('hidden');
+            }
+
+            openSetupBtn.addEventListener('click', openSetupModal);
+            statusActionBtn.addEventListener('click', openSetupModal);
+            closeSetupBtn.addEventListener('click', () => setupModal.classList.add('hidden'));
+
+            setupModal.addEventListener('click', (e) => {
+                if (e.target === setupModal) setupModal.classList.add('hidden');
+            });
+
+            copyGasCodeBtn.addEventListener('click', () => {
+                gasCodeBox.select();
+                gasCodeBox.setSelectionRange(0, 99999);
+                try {
+                    document.execCommand('copy');
+                    setupFeedback.textContent = 'คัดลอกโค้ด Google Apps Script เรียบร้อยแล้ว! นำไปวางใน script.google.com ได้เลย';
+                    setupFeedback.classList.remove('hidden');
+                } catch (err) {
+                    setupFeedback.textContent = 'กรุณากด Ctrl+C เพื่อคัดลอกโค้ดในช่องด้านบน';
+                    setupFeedback.classList.remove('hidden');
+                }
+            });
+
+            saveGasUrlBtn.addEventListener('click', () => {
+                const val = gasUrlInput.value.trim();
+                if (!val.startsWith('https://script.google.com/')) {
+                    setupFeedback.textContent = 'กรุณาวางลิงก์ Web App URL ที่ขึ้นต้นด้วย https://script.google.com/...';
+                    setupFeedback.classList.remove('hidden');
+                    return;
+                }
+                localStorage.setItem('hana_drive_gas_url', val);
+                setupModal.classList.add('hidden');
+                loadDriveGallery();
+            });
+
+            // เริ่มโหลดรูปภาพจาก Google Drive ทันที
+            loadDriveGallery();
+        });
+    </script>
+</body>
+</html>
